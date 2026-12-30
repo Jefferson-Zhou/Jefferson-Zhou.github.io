@@ -106,73 +106,73 @@
     });
   });
 
-  // About page: one terminal, four scroll-driven CMD views.
+  // The terminal stays in English when the surrounding page changes language.
   if (page === 'about') {
+    // The orbit and the moving trace share one projection of the Lorenz attractor.
+    const points = [];
+    const step = 0.016;
+    let x = 0.1, y = 0.2, z = 8;
+    for (let i = 0; i < 3950; i++) {
+      const a = x + step * 5 * (y - x);
+      const b = y + step * 0.5 * (x * (28 - z) - y);
+      const c = z + step * 0.5 * (x * y - 8 * z / 3);
+      x += step * 10 * (b - a);
+      y += step * (a * (28 - c) - b);
+      z += step * (a * b - 8 * c / 3);
+      if (i > 400) points.push((600 + 28 * (0.6 * x + 0.4 * y)).toFixed(1) + ',' + (692 - 13.4 * z).toFixed(1));
+    }
+    document.querySelector('#sky-curve').setAttribute('d', 'M' + points.join('L'));
+
     let scrollFrame = 0;
     const story = document.querySelector('#terminal-story');
-    const storySteps = [...document.querySelectorAll('.story-step[data-terminal-step]')];
-    const terminal = document.querySelector('.story-terminal');
-    const terminalOutput = document.querySelector('.story-terminal .terminal-output');
-    const terminalAnnouncement = document.querySelector('.terminal-announcement');
-    const terminalStepCount = document.querySelector('.terminal-step-count');
-    const terminalHint = document.querySelector('.terminal-hint');
-    const publicationLink = document.querySelector('.terminal-doi');
+    const storySteps = [...story.querySelectorAll('[data-terminal-step]')];
+    const panel = story.querySelector('.about-panel');
+    const terminal = story.querySelector('.story-terminal');
+    const terminalOutput = terminal.querySelector('.terminal-output');
+    const terminalStepCount = terminal.querySelector('.terminal-step-count');
+    const terminalHint = terminal.querySelector('.terminal-hint');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const terminalScripts = {
-      en: [
-        ['$ cat research.txt', '> Heterogeneous LLM inference\n> Evidence-grounded knowledge systems\n> Efficient reasoning models'],
-        ['$ cat education.txt', '2023.09 — 2027.06\nFuzhou University\nMaynooth University'],
-        ['$ cat experience.txt', '2025.06 — present\nShanghai Jiao Tong University\n\n2026.03 — 2026.06\niFLYTEK\n\n2026.07 — 2026.09\nAnfang Gaoke Dianci Safety Technology'],
-        ['$ ls publications/', '2024 · Applied and Computational Engineering\nIntelligent Agent and NPC Behavior Modeling: From Traditional Methods to AI Driven Interactive Game Design\n\n2026 · IEEE TCCN · revised manuscript submitted\nREASONPRUNE: Interpreting and Preserving Reasoning Structures via Heterogeneity-Aware Global Pruning']
-      ],
-      zh: [
-        ['$ cat research.txt', '> 异构大模型推理\n> 有证据支撑的知识系统\n> 高效的推理模型'],
-        ['$ cat education.txt', '2023.09 — 2027.06\n福州大学\n爱尔兰梅努斯大学'],
-        ['$ cat experience.txt', '2025.06 — 至今\n上海交通大学\n\n2026.03 — 2026.06\n科大讯飞\n\n2026.07 — 2026.09\nAnfang Gaoke Dianci Safety Technology'],
-        ['$ ls publications/', '2024 · Applied and Computational Engineering\nIntelligent Agent and NPC Behavior Modeling: From Traditional Methods to AI Driven Interactive Game Design\n\n2026 · IEEE TCCN · 修改稿已提交\nREASONPRUNE: Interpreting and Preserving Reasoning Structures via Heterogeneity-Aware Global Pruning']
-      ]
-    };
     let activeTerminalStep = -1;
     let typingTimer = 0;
 
     function renderTerminalStep(index) {
-      if (!terminalOutput) return;
       window.clearTimeout(typingTimer);
       activeTerminalStep = index;
-      const script = terminalScripts[language][index];
-      const fullText = `${script[0]}\n\n${script[1]}`;
-      storySteps.forEach((step, stepIndex) => step.classList.toggle('is-active', stepIndex === index));
-      if (terminalStepCount) terminalStepCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(storySteps.length).padStart(2, '0')}`;
-      if (terminalHint) terminalHint.hidden = index === 3;
-      if (publicationLink) publicationLink.hidden = index !== 3;
-      if (terminalAnnouncement) terminalAnnouncement.textContent = fullText;
-      if (reducedMotion.matches) {
-        terminalOutput.textContent = fullText;
-        return;
-      }
+      const step = storySteps[index];
+      const command = `$ ${step.dataset.terminalStep}\n\n`;
+      const details = step.querySelector('template').content.cloneNode(true);
+      storySteps.forEach((item) => item.classList.toggle('is-active', item === step));
+      terminalStepCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(storySteps.length).padStart(2, '0')}`;
+      terminalHint.hidden = index === storySteps.length - 1;
+      terminalOutput.parentElement.scrollTop = 0;
+
+      // Keep the formatted output and its links intact when typing finishes.
+      const fullText = command + details.textContent;
       let length = 0;
-      terminalOutput.textContent = '';
       function typeNext() {
-        length += 1;
-        terminalOutput.textContent = fullText.slice(0, length);
-        if (length < fullText.length) {
-          typingTimer = window.setTimeout(typeNext, fullText[length - 1] === '\n' ? 70 : 12);
+        if (reducedMotion.matches || length >= fullText.length) {
+          terminalOutput.replaceChildren(command, details);
+          terminalOutput.setAttribute('aria-busy', 'false');
+          return;
         }
+        length += length < command.length ? 1 : 3;
+        terminalOutput.textContent = fullText.slice(0, length);
+        typingTimer = window.setTimeout(typeNext, 12);
       }
+      terminalOutput.setAttribute('aria-busy', 'true');
       typeNext();
     }
 
     function updateTerminalStory() {
-      if (!story || !terminalOutput || !storySteps.length) return;
-      const storyRect = story.getBoundingClientRect();
-      if (storyRect.top > window.innerHeight * 0.7 || storyRect.bottom < 72) return;
+      if (story.getBoundingClientRect().top > window.innerHeight) return;
       let nextStep = 0;
-      const checkpoint = window.innerWidth <= 920
-        ? Math.min(window.innerHeight * 0.72, terminal.getBoundingClientRect().bottom + 24)
+      const checkpoint = getComputedStyle(story).display === 'block'
+        ? (panel.getBoundingClientRect().bottom + window.innerHeight) / 2
         : window.innerHeight * 0.46;
       storySteps.forEach((step, index) => {
         if (step.getBoundingClientRect().top <= checkpoint) nextStep = index;
       });
+      if (story.getBoundingClientRect().bottom <= window.innerHeight + 1) nextStep = storySteps.length - 1;
       if (nextStep !== activeTerminalStep) renderTerminalStep(nextStep);
     }
 
@@ -186,9 +186,8 @@
     window.addEventListener('scroll', scheduleAboutScroll, { passive: true });
     window.addEventListener('resize', scheduleAboutScroll);
     window.addEventListener('languagechange', () => {
-      if (activeTerminalStep >= 0) {
-        storySteps[activeTerminalStep].scrollIntoView({ block: 'center' });
-        renderTerminalStep(activeTerminalStep);
+      if (activeTerminalStep > 0) {
+        storySteps[activeTerminalStep].scrollIntoView({ block: 'start', behavior: 'instant' });
       }
       scheduleAboutScroll();
     });

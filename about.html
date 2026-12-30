@@ -3,17 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="About Jefferson Zhou — research interests, education, experience, and publications." />
+    <meta name="description" content="About Jefferson Zhou — research interests, education, experience, publications, and other projects." />
     <meta name="theme-color" content="#ffffff" />
     <title>About — Jefferson Zhou</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260929-4" />
-    <script src="main.js?v=20260929-4" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261230-3" />
+    <script src="main.js?v=20261230-3" defer></script>
   </head>
   <body data-page="about">
     <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg class="sky-orbit" viewBox="65 69 1070 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sky-color">
+          <stop stop-color="var(--accent)" />
+          <stop offset="1" stop-color="#3b637a" />
+        </linearGradient>
+        <path id="sky-curve" pathLength="10000" fill="none" stroke="url(#sky-color)" />
+      </defs>
+      <use href="#sky-curve" class="sky-lines" />
+      <use href="#sky-curve" class="sky-trace" />
+    </svg>
 
     <header class="site-header">
       <div class="shell header-inner">
@@ -48,38 +60,70 @@
         </div>
       </section>
 
-      <div id="terminal-story" class="about-story shell" aria-label="Scroll through profile sections">
-        <aside class="story-terminal profile-terminal" aria-label="Animated profile terminal">
-          <div class="terminal-bar"><span></span><span></span><span></span><small>jefferson-zhou / about</small></div>
-          <div class="terminal-screen"><pre class="terminal-output" aria-hidden="true">$ cat research.txt</pre></div>
-          <p class="terminal-announcement visually-hidden" aria-live="polite"></p>
-          <div class="terminal-foot">
-            <span class="terminal-hint" data-en="SCROLL TO CONTINUE ↓" data-zh="下滑继续 ↓">SCROLL TO CONTINUE ↓</span>
-            <a class="terminal-doi" href="https://doi.org/10.54254/2755-2721/2024.17913" target="_blank" rel="noopener noreferrer" data-en="OPEN DOI ↗" data-zh="打开 DOI ↗" hidden>OPEN DOI ↗</a>
-            <span class="terminal-step-count">01 / 04</span>
-          </div>
-        </aside>
+      <div id="terminal-story" class="about-story shell">
+        <div class="about-panel">
+          <aside class="story-terminal profile-terminal" lang="en" aria-label="Animated profile terminal">
+            <div class="terminal-bar"><span></span><span></span><span></span><small>jefferson-zhou / about</small></div>
+            <div class="terminal-screen"><pre class="terminal-output" aria-live="polite" aria-atomic="true">$ cat research.txt</pre></div>
+            <div class="terminal-foot">
+              <span class="terminal-hint">SCROLL TO CONTINUE ↓</span>
+              <span class="terminal-step-count">01 / 04</span>
+            </div>
+          </aside>
+
+          <section id="projects" class="about-projects" aria-labelledby="projects-title">
+            <h2 id="projects-title" data-en="Other projects" data-zh="其他项目">Other projects</h2>
+            <a href="https://jefferson-zhou.github.io/jefferys-cs-note/" target="_blank" rel="noopener noreferrer">
+              Jeffery’s CS Note <span aria-hidden="true">↗</span>
+            </a>
+            <p data-en="Explore my notes on math, algorithms, data structures, and computer networks through an interactive map." data-zh="沿着知识图谱，浏览我的数学、算法与数据结构、计算机网络笔记。">Explore my notes on math, algorithms, data structures, and computer networks through an interactive map.</p>
+          </section>
+        </div>
 
         <div class="story-steps">
-          <section id="research" class="story-step is-active" data-terminal-step="0" aria-labelledby="research-title">
+          <section id="research" class="story-step is-active" data-terminal-step="cat research.txt" aria-labelledby="research-title">
             <p class="story-step-index">01 / RESEARCH</p>
             <h2 id="research-title" data-en="Research interests" data-zh="研究兴趣">Research interests</h2>
-            <div class="visually-hidden" data-en="Heterogeneous LLM inference; evidence-grounded knowledge systems; efficient reasoning models." data-zh="异构大模型推理；有证据支撑的知识系统；高效的推理模型。">Heterogeneous LLM inference; evidence-grounded knowledge systems; efficient reasoning models.</div>
+            <p class="story-caption" data-en="I follow a request from one machine to the next, looking for the quiet places where milliseconds collect."
+               data-zh="我沿着一条请求的足迹，在机器之间寻找消失的那一毫秒。">I follow a request from one machine to the next, looking for the quiet places where milliseconds collect.</p>
+            <template>&gt; Heterogeneous LLM inference
+&gt; Evidence-grounded knowledge systems
+&gt; Efficient reasoning models</template>
           </section>
-          <section id="education" class="story-step" data-terminal-step="1" aria-labelledby="education-title">
+          <section id="education" class="story-step" data-terminal-step="cat education.txt" aria-labelledby="education-title">
             <p class="story-step-index">02 / EDUCATION</p>
             <h2 id="education-title" data-en="Education" data-zh="教育">Education</h2>
-            <div class="visually-hidden" data-en="Fuzhou University and Maynooth University, September 2023 to June 2027." data-zh="福州大学与爱尔兰梅努斯大学，2023 年 9 月至 2027 年 6 月。">Fuzhou University and Maynooth University, September 2023 to June 2027.</div>
+            <p class="story-caption" data-en="Some questions outlast the semester. When I open an old notebook, they’re still waiting in the margins."
+               data-zh="有些问题比学期更长。翻开旧笔记，它们还在页边等我。">Some questions outlast the semester. When I open an old notebook, they’re still waiting in the margins.</p>
+            <template>2023.09 — 2027.06
+Fuzhou University</template>
           </section>
-          <section id="experience" class="story-step" data-terminal-step="2" aria-labelledby="experience-title">
+          <section id="experience" class="story-step" data-terminal-step="cat experience.txt" aria-labelledby="experience-title">
             <p class="story-step-index">03 / EXPERIENCE</p>
             <h2 id="experience-title" data-en="Experience" data-zh="经历">Experience</h2>
-            <div class="visually-hidden" data-en="Shanghai Jiao Tong University, June 2025 to present; iFLYTEK, March to June 2026; Anfang Gaoke Dianci Safety Technology, July to September 2026." data-zh="上海交通大学，2025 年 6 月至今；科大讯飞，2026 年 3 月至 6 月；Anfang Gaoke Dianci Safety Technology，2026 年 7 月至 9 月。">Shanghai Jiao Tong University, June 2025 to present; iFLYTEK, March to June 2026; Anfang Gaoke Dianci Safety Technology, July to September 2026.</div>
+            <p class="story-caption" data-en="A sketch on the whiteboard becomes a few lines of code. A single log entry draws me back to the board."
+               data-zh="白板上的草图化作几行代码。一行日志，又把我带回白板前。">A sketch on the whiteboard becomes a few lines of code. A single log entry draws me back to the board.</p>
+            <template>2025.06 — present · RA
+Shanghai Jiao Tong University
+
+2026.03 — 2026.06 · Internship
+iFLYTEK
+
+2026.07 — 2026.09 · Internship
+Anfang Gaoke Dianci Safety Technology</template>
           </section>
-          <section id="publications" class="story-step" data-terminal-step="3" aria-labelledby="publications-title">
+          <section id="publications" class="story-step" data-terminal-step="ls publications/" aria-labelledby="publications-title">
             <p class="story-step-index">04 / PUBLICATIONS</p>
             <h2 id="publications-title" data-en="Publications" data-zh="论文发表">Publications</h2>
-            <div class="visually-hidden">2024: Intelligent Agent and NPC Behavior Modeling: From Traditional Methods to AI Driven Interactive Game Design, Applied and Computational Engineering. 2026: REASONPRUNE: Interpreting and Preserving Reasoning Structures via Heterogeneity-Aware Global Pruning, revised manuscript submitted to IEEE Transactions on Cognitive Communications and Networking.</div>
+            <p class="story-caption" data-en="A paper ends with a list of references. For me, that’s often where the next question begins."
+               data-zh="论文的最后几页是参考文献。我的下一个问题，常常从那里开始。">A paper ends with a list of references. For me, that’s often where the next question begins.</p>
+            <template>2024 · Applied and Computational Engineering
+Intelligent Agent and NPC Behavior Modeling: From Traditional Methods to AI Driven Interactive Game Design
+
+2026 · IEEE TCCN · Accepted
+ReasonPrune: Reasoning-Aware Structured Pruning via Cost-Aware Ranking and Block Sensitivity
+X. Yuan, <strong>J. Zhou</strong>, et al.
+<a href="https://doi.org/10.1109/TCCN.2026.3754559" target="_blank" rel="noopener noreferrer">DOI 10.1109/TCCN.2026.3754559 ↗</a></template>
           </section>
         </div>
       </div>
